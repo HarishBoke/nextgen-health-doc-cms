@@ -9,6 +9,8 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.9
+      - key: JWT_SECRET
+        generateValue: true
       - key: CORS_ALLOW_ORIGINS
         value: https://health-doc-cms-web.onrender.com
 

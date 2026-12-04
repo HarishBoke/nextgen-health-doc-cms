@@ -2,12 +2,15 @@ services:
   - type: web
     name: health-doc-cms-api
     runtime: python
+    plan: free
     rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.9
+      - key: JWT_SECRET
+        generateValue: true
       - key: CORS_ALLOW_ORIGINS
         value: https://health-doc-cms-web.onrender.com
 
